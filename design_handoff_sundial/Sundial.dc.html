@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: #F4EDE1; font-family: "Outfit", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #9C4A2A; text-decoration: none; }
+  a:hover { color: #7E3A20; }
+  button { font-family: inherit; cursor: pointer; }
+  input { font-family: inherit; }
+  input:focus { outline: none; }
+  * { box-sizing: border-box; }
+</style>
+</helmet>
+<div style="min-height: 100vh; background: radial-gradient(120% 80% at 50% 0%, #FCF8EF 0%, #F2E9DA 60%, #E9DDC9 100%); display: flex; align-items: center; justify-content: center; padding: 0px;">
+
+  <sc-if value="{{ showAuth }}" hint-placeholder-val="{{ true }}">
+    <div style="width: 100%; max-width: 420px; padding: 48px 28px; display: flex; flex-direction: column; gap: 36px; min-height: 100vh; justify-content: center;">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 38px; height: 38px; border-radius: 11px; background: #2C4E68; position: relative; overflow: hidden; flex: 0 0 auto;">
+            <div style="position: absolute; left: 9px; bottom: 9px; right: 8px; height: 1.5px; background: rgba(250,246,236,0.35);"></div>
+            <div style="position: absolute; left: 9px; bottom: 10.5px; width: 18px; height: 10px; background: rgba(181,87,58,0.55); clip-path: polygon(0% 100%, 0% 0%, 100% 100%);"></div>
+            <div style="position: absolute; left: 8px; bottom: 10.5px; width: 8px; height: 19px; background: #F5CE7A; clip-path: polygon(100% 100%, 0% 100%, 100% 0%);"></div>
+          </div>
+          <span style="font-family: 'Bricolage Grotesque', serif; font-size: 15px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #2B2A27;">Sundial</span>
+        </div>
+        <h1 style="margin: 6px 0px 0px; font-family: 'Bricolage Grotesque', serif; font-size: 34px; font-weight: 500; letter-spacing: -0.02em; color: #2B2A27; line-height: 1.1;">{{ authTitle }}</h1>
+        <p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: #6E675B; max-width: 30ch;">{{ authSub }}</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+          <label style="display: flex; flex-direction: column; gap: 7px;">
+            <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #635C50;">Name</span>
+            <input type="text" placeholder="Your name" style="border: 1px solid #DFD3BE; background: #FDF9F1; border-radius: 13px; padding: 15px 16px; font-size: 16px; color: #2B2A27;" style-focus="border-color: #B5573A; background: #FFFFFF;" />
+          </label>
+        </sc-if>
+        <label style="display: flex; flex-direction: column; gap: 7px;">
+          <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #635C50;">Email</span>
+          <input type="email" value="{{ email }}" onChange="{{ onEmail }}" placeholder="you@example.com" style="border: 1px solid #DFD3BE; background: #FDF9F1; border-radius: 13px; padding: 15px 16px; font-size: 16px; color: #2B2A27;" style-focus="border-color: #B5573A; background: #FFFFFF;" />
+        </label>
+        <sc-if value="{{ usePassword }}" hint-placeholder-val="{{ true }}">
+          <label style="display: flex; flex-direction: column; gap: 7px;">
+            <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #635C50;">Password</span>
+            <input type="password" placeholder="••••••••" style="border: 1px solid #DFD3BE; background: #FDF9F1; border-radius: 13px; padding: 15px 16px; font-size: 16px; color: #2B2A27;" style-focus="border-color: #B5573A; background: #FFFFFF;" />
+          </label>
+        </sc-if>
+        <sc-if value="{{ authError }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 13.5px; color: #9C4A2A;">{{ authError }}</span>
+        </sc-if>
+
+        <button onClick="{{ onSubmitAuth }}" style="margin-top: 6px; border: none; background: #2C4E68; color: #FCF8EF; border-radius: 13px; padding: 17px 20px; font-size: 16px; font-weight: 500; letter-spacing: 0.01em; transition: transform 140ms ease, background 160ms ease;" style-hover="background: #B5573A;" style-active="transform: scale(0.985);">{{ authCta }}</button>
+
+        <button onClick="{{ toggleMagic }}" style="border: 1px solid #DFD3BE; background: transparent; color: #554E42; border-radius: 13px; padding: 15px 20px; font-size: 15px; transition: background 160ms ease;" style-hover="background: #EFE6D7;">{{ magicLabel }}</button>
+      </div>
+
+      <div style="display: flex; gap: 7px; font-size: 15px; color: #635C50; align-items: baseline;">
+        <span>{{ switchPrompt }}</span>
+        <button onClick="{{ toggleMode }}" style="border: none; background: none; padding: 0px; font-size: 15px; font-weight: 500; color: #9C4A2A; text-decoration: underline; text-decoration-color: rgba(181,87,58,0.35); text-underline-offset: 3px;">{{ switchCta }}</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showApp }}" hint-placeholder-val="{{ false }}">
+    <div style="width: 100%; max-width: {{ shellWidth }}; min-height: 100vh; display: flex; flex-direction: column;">
+
+      <header style="display: flex; align-items: center; justify-content: space-between; padding: 26px 26px 10px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 26px; height: 26px; border-radius: 8px; background: #2C4E68; position: relative; overflow: hidden; flex: 0 0 auto;">
+            <div style="position: absolute; left: 6px; bottom: 6px; right: 5px; height: 1.2px; background: rgba(250,246,236,0.35);"></div>
+            <div style="position: absolute; left: 6px; bottom: 7.2px; width: 13px; height: 7px; background: rgba(181,87,58,0.55); clip-path: polygon(0% 100%, 0% 0%, 100% 100%);"></div>
+            <div style="position: absolute; left: 5.5px; bottom: 7.2px; width: 6px; height: 13px; background: #F5CE7A; clip-path: polygon(100% 100%, 0% 100%, 100% 0%);"></div>
+          </div>
+          <span style="font-family: 'Bricolage Grotesque', serif; font-size: 13.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #2B2A27;">Sundial</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span style="font-size: 13.5px; color: #6F675A; white-space: nowrap;">{{ todayLabel }}</span>
+          <button onClick="{{ signOut }}" style="border: none; background: #E6DAC6; color: #554E42; width: 30px; height: 30px; border-radius: 50%; font-size: 12.5px; font-weight: 500;" style-hover="background: #DCCFB8;">{{ initial }}</button>
+        </div>
+      </header>
+
+      <main style="flex: 1; display: flex; flex-direction: {{ mainDirection }}; gap: 26px; padding: 14px 26px 40px; align-items: flex-start;">
+
+        <sc-if value="{{ showTimer }}" hint-placeholder-val="{{ true }}">
+          <section style="flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 30px; padding-top: 18px;">
+            <div style="position: relative; width: 268px; height: 268px; display: flex; align-items: center; justify-content: center;">
+              {{ ring }}
+              <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: {{ stateColor }};">{{ stateLabel }}</span>
+                <span style="font-family: 'Bricolage Grotesque', serif; font-variant-numeric: tabular-nums; font-size: 52px; font-weight: 400; letter-spacing: -0.03em; color: #2B2A27; line-height: 1;">{{ sessionClock }}</span>
+                <span style="font-size: 14px; color: #635C50;">{{ progressLabel }}</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 320px;">
+              <button onClick="{{ primaryAction }}" style="width: 100%; border: none; background: #2C4E68; color: #FCF8EF; border-radius: 15px; padding: 19px 20px; font-size: 17px; font-weight: 500; transition: transform 140ms ease, background 160ms ease;" style-hover="background: #B5573A;" style-active="transform: scale(0.985);">{{ primaryLabel }}</button>
+              <sc-if value="{{ isPaused }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ finishDay }}" style="width: 100%; border: 1px solid #DFD3BE; background: transparent; color: #554E42; border-radius: 15px; padding: 16px 20px; font-size: 15.5px; transition: background 160ms ease;" style-hover="background: #EFE6D7;">Finish day</button>
+              </sc-if>
+              <p style="margin: 4px 0px 0px; font-size: 14px; line-height: 1.5; color: #6F675A; text-align: center; max-width: 30ch; text-wrap: pretty;">{{ encouragement }}</p>
+            </div>
+
+            <div style="width: 100%; max-width: 320px; border-top: 1px solid #E2D6C1; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+              <div style="display: flex; flex-direction: column; gap: 3px;">
+                <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #6F675A;">Today's goal</span>
+                <sc-if value="{{ editingGoal }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <button onClick="{{ goalDown }}" style="width: 30px; height: 30px; border-radius: 9px; border: 1px solid #DFD3BE; background: #FDF9F1; color: #554E42; font-size: 16px; line-height: 1;" style-hover="background: #EFE6D7;">−</button>
+                    <span style="font-family: 'Bricolage Grotesque', serif; font-size: 20px; color: #2B2A27; min-width: 74px; text-align: center; font-variant-numeric: tabular-nums;">{{ goalLabel }}</span>
+                    <button onClick="{{ goalUp }}" style="width: 30px; height: 30px; border-radius: 9px; border: 1px solid #DFD3BE; background: #FDF9F1; color: #554E42; font-size: 16px; line-height: 1;" style-hover="background: #EFE6D7;">+</button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ notEditingGoal }}" hint-placeholder-val="{{ true }}">
+                  <span style="font-family: 'Bricolage Grotesque', serif; font-size: 20px; color: #2B2A27;">{{ goalLabel }}</span>
+                </sc-if>
+              </div>
+              <button onClick="{{ toggleGoalEdit }}" style="border: none; background: none; padding: 6px 2px; font-size: 14.5px; color: #9C4A2A; text-decoration: underline; text-decoration-color: rgba(181,87,58,0.3); text-underline-offset: 3px;">{{ goalEditLabel }}</button>
+            </div>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{ showHistory }}" hint-placeholder-val="{{ false }}">
+          <section style="flex: 1; width: 100%; display: flex; flex-direction: column; gap: 22px; padding-top: 18px;">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <h2 style="margin: 0; font-family: 'Bricolage Grotesque', serif; font-size: 26px; font-weight: 500; letter-spacing: -0.02em; color: #2B2A27;">Last two weeks</h2>
+              <p style="margin: 0; font-size: 14.5px; color: #635C50;">{{ historySummary }}</p>
+            </div>
+
+            <div style="display: flex; align-items: flex-end; gap: 6px; height: 108px; padding: 0px 2px;">
+              <sc-for list="{{ chart }}" as="d" hint-placeholder-count="14">
+                <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 7px; height: 100%;">
+                  <div style="width: 100%; border-radius: 6px 6px 4px 4px; background: {{ d.color }}; height: {{ d.height }}; min-height: 4px; transition: height 400ms ease;"></div>
+                  <span style="font-size: 10px; color: #6B6459; letter-spacing: 0.02em;">{{ d.tick }}</span>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display: flex; flex-direction: column; border-top: 1px solid #E2D6C1;">
+              <sc-for list="{{ days }}" as="day" hint-placeholder-count="8">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 2px; border-bottom: 1px solid #E8DFCD;">
+                  <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0;">
+                    <span style="font-size: 15.5px; color: #2B2A27; font-weight: 400; white-space: nowrap;">{{ day.label }}</span>
+                    <span style="font-size: 13px; color: #6B6459; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ day.note }}</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 12px; flex: 0 0 auto;">
+                    <span style="font-family: 'Bricolage Grotesque', serif; font-variant-numeric: tabular-nums; font-size: 17px; color: #453F35;">{{ day.total }}</span>
+                    <span style="width: 9px; height: 9px; border-radius: 50%; background: {{ day.dot }};"></span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </sc-if>
+
+      </main>
+
+      <nav style="position: sticky; bottom: 0px; display: flex; gap: 8px; padding: 10px 26px 22px; background: linear-gradient(to top, rgba(242,233,218,0.98) 40%, rgba(242,233,218,0));">
+        <button onClick="{{ goTimer }}" style="flex: 1; border: 1px solid {{ timerNavBorder }}; background: {{ timerNavBg }}; color: {{ timerNavFg }}; border-radius: 13px; padding: 14px; font-size: 15px; font-weight: 500; transition: all 160ms ease;">Timer</button>
+        <button onClick="{{ goHistory }}" style="flex: 1; border: 1px solid {{ histNavBorder }}; background: {{ histNavBg }}; color: {{ histNavFg }}; border-radius: 13px; padding: 14px; font-size: 15px; font-weight: 500; transition: all 160ms ease;">History</button>
+      </nav>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;480&quot;,&quot;height&quot;:&quot;900&quot;}}">
+const BANKED = 4920;
+const HOURS = [BANKED / 3600, 2.1, 3.9, 4.2, 1.3, 0, 0.8, 3.5, 3.7, 2.4, 3.8, 3.1, 0, 1.6];
+const NOTES = {
+  0: "Rest day",
+  low: "Short day — other things needed you",
+  near: "Close to goal",
+  hit: "Goal reached"
+};
+
+class Component extends DCLogic {
+  state = {
+    screen: "auth",         // auth | timer | history
+    mode: "login",          // login | signup
+    usePassword: true,
+    email: "",
+    authError: "",
+    timer: "idle",          // idle | running | paused
+    session: 0,             // seconds in current session
+    banked: BANKED,         // seconds already logged today (1h 22m)
+    goalMin: 210,
+    editingGoal: false,
+    wide: false,
+    days: HOURS.map((hours, i) => ({ hours, i }))
+  };
+
+  componentDidMount() {
+    this.tick = setInterval(() => {
+      if (this.state.timer === "running") this.setState(s => ({ session: s.session + 1 }));
+    }, 1000);
+    this.onResize = () => this.setState({ wide: window.innerWidth >= 900 });
+    this.onResize();
+    window.addEventListener("resize", this.onResize);
+  }
+  componentWillUnmount() {
+    clearInterval(this.tick);
+    window.removeEventListener("resize", this.onResize);
+  }
+
+  clock(sec) {
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    const p = n => String(n).padStart(2, "0");
+    return h > 0 ? h + ":" + p(m) + ":" + p(s) : p(m) + ":" + p(s);
+  }
+  hm(sec) {
+    const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+    if (h === 0) return m + "m";
+    return h + "h" + (m ? " " + m + "m" : "");
+  }
+
+  ringEl(pct) {
+    const R = 122, C = 2 * Math.PI * R;
+    const ticks = Array.from({ length: 12 }, (_, i) => {
+      const a = (i / 12) * Math.PI * 2;
+      const r1 = R - 17, r2 = R - 11;
+      return React.createElement("line", {
+        key: "t" + i,
+        x1: 134 + Math.cos(a) * r1, y1: 134 + Math.sin(a) * r1,
+        x2: 134 + Math.cos(a) * r2, y2: 134 + Math.sin(a) * r2,
+        stroke: "#D5C8B1", strokeWidth: i % 3 === 0 ? 2 : 1, strokeLinecap: "round"
+      });
+    });
+    return React.createElement("svg", {
+      key: "ring", width: 268, height: 268,
+      style: { position: "absolute", inset: 0, transform: "rotate(-90deg)" }
+    }, [
+      ...ticks,
+      React.createElement("circle", { key: "bg", cx: 134, cy: 134, r: R, fill: "none", stroke: "#E2D6C1", strokeWidth: 9 }),
+      React.createElement("circle", {
+        key: "fg", cx: 134, cy: 134, r: R, fill: "none",
+        stroke: pct >= 1 ? "#2A5F82" : "#DDA02F", strokeWidth: 9, strokeLinecap: "round",
+        strokeDasharray: C, strokeDashoffset: C * (1 - Math.min(1, pct)),
+        style: { transition: "stroke-dashoffset 700ms cubic-bezier(.4,0,.2,1), stroke 400ms ease" }
+      })
+    ]);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const goalSec = s.goalMin * 60;
+    const total = s.banked + s.session;
+    const pct = total / goalSec;
+    const hit = pct >= 1;
+
+    const encouragement = s.timer === "running"
+      ? "You're in it. Step away whenever you need to."
+      : s.timer === "paused"
+        ? "Paused is fine. Come back when you're ready."
+        : hit
+          ? "Goal met today. Anything more is a bonus."
+          : total > 0
+            ? "Picking back up counts just as much as starting."
+            : "Start whenever you're ready. No streak to protect.";
+
+    const maxH = Math.max(4.5, ...s.days.map(d => d.hours));
+    const goalH = s.goalMin / 60;
+    const chart = s.days.slice().reverse().map((d, ri) => ({
+      tick: this.weekday(s.days.length - 1 - ri).slice(0, 1),
+      height: Math.round((d.hours / maxH) * 100) + "%",
+      color: d.hours >= goalH ? "#2F6E96" : d.hours === 0 ? "#E2D6C1" : "#D08A64"
+    }));
+
+    const days = s.days.map((d, i) => {
+      const ratio = (i === 0 ? total / 3600 : d.hours) / goalH;
+      const note = d.hours === 0 ? NOTES[0] : ratio >= 1 ? NOTES.hit : ratio >= 0.8 ? NOTES.near : NOTES.low;
+      const hours = i === 0 ? total / 3600 : d.hours;
+      return {
+        label: i === 0 ? "Today" : i === 1 ? "Yesterday" : this.weekday(i) + " " + this.dateFor(i),
+        note,
+        total: hours === 0 ? "—" : this.hm(Math.round(hours * 3600)),
+        dot: hours >= goalH ? "#2F6E96" : hours === 0 ? "#DFD3BE" : "#D08A64"
+      };
+    });
+    const hitCount = s.days.filter((d, i) => (i === 0 ? total / 3600 : d.hours) >= goalH).length;
+
+    const navOn = { bg: "#2B2A27", fg: "#FCF8EF", border: "#2B2A27" };
+    const navOff = { bg: "transparent", fg: "#6E675B", border: "#DFD3BE" };
+    const t = s.screen === "timer" ? navOn : navOff;
+    const h = s.screen === "history" ? navOn : navOff;
+
+    return {
+      showAuth: s.screen === "auth",
+      showApp: s.screen !== "auth",
+      showTimer: s.screen === "timer" || s.wide,
+      showHistory: s.screen === "history" || s.wide,
+      shellWidth: s.wide ? "980px" : "480px",
+      mainDirection: s.wide ? "row" : "column",
+
+      isSignup: s.mode === "signup",
+      usePassword: s.usePassword,
+      authTitle: s.mode === "signup" ? "Mark the hours that count" : "Welcome back",
+      authSub: s.mode === "signup"
+        ? "Sundial tracks the hours that actually felt focused. Nothing else."
+        : "Your hours are where you left them.",
+      authCta: s.mode === "signup" ? "Create account" : (s.usePassword ? "Log in" : "Send magic link"),
+      magicLabel: s.usePassword ? "Email me a magic link instead" : "Use a password instead",
+      switchPrompt: s.mode === "signup" ? "Already have an account?" : "New here?",
+      switchCta: s.mode === "signup" ? "Log in" : "Create an account",
+      email: s.email,
+      authError: s.authError,
+      onEmail: e => this.setState({ email: e.target.value, authError: "" }),
+      toggleMagic: () => this.setState({ usePassword: !s.usePassword }),
+      toggleMode: () => this.setState({ mode: s.mode === "signup" ? "login" : "signup", authError: "" }),
+      onSubmitAuth: () => {
+        if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(s.email)) {
+          this.setState({ authError: "That email doesn't look right yet." });
+          return;
+        }
+        this.setState({ screen: "timer", authError: "" });
+      },
+      signOut: () => this.setState({ screen: "auth", timer: "idle" }),
+      initial: (s.email.trim()[0] || "F").toUpperCase(),
+      todayLabel: new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }),
+
+      ring: this.ringEl(pct),
+      stateLabel: s.timer === "running" ? "Focusing" : s.timer === "paused" ? "Paused" : hit ? "Goal met" : "Ready",
+      stateColor: s.timer === "running" ? "#9C4A2A" : hit ? "#2A5F82" : "#6F675A",
+      sessionClock: this.clock(s.session),
+      progressLabel: this.hm(total) + " of " + this.hm(goalSec) + " today",
+      primaryLabel: s.timer === "idle" ? "Start" : s.timer === "running" ? "Pause" : "Resume",
+      primaryAction: () => this.setState({ timer: s.timer === "running" ? "paused" : "running" }),
+      isPaused: s.timer === "paused",
+      finishDay: () => {
+        const hours = (s.banked + s.session) / 3600;
+        const days = s.days.slice();
+        days[0] = Object.assign({}, days[0], { hours: Math.round(hours * 10) / 10 });
+        this.setState({ timer: "idle", banked: s.banked + s.session, session: 0, days, screen: s.wide ? "timer" : "history" });
+      },
+      encouragement,
+
+      goalLabel: this.hm(goalSec),
+      editingGoal: s.editingGoal,
+      notEditingGoal: !s.editingGoal,
+      goalEditLabel: s.editingGoal ? "Done" : "Edit",
+      toggleGoalEdit: () => this.setState({ editingGoal: !s.editingGoal }),
+      goalUp: () => this.setState({ goalMin: Math.min(600, s.goalMin + 15) }),
+      goalDown: () => this.setState({ goalMin: Math.max(30, s.goalMin - 15) }),
+
+      chart,
+      days,
+      historySummary: hitCount + " of 14 days at goal · " + this.hm(Math.round(s.days.reduce((a, d) => a + d.hours, 0) * 3600)) + " focused",
+
+      goTimer: () => this.setState({ screen: "timer" }),
+      goHistory: () => this.setState({ screen: "history" }),
+      timerNavBg: t.bg, timerNavFg: t.fg, timerNavBorder: t.border,
+      histNavBg: h.bg, histNavFg: h.fg, histNavBorder: h.border
+    };
+  }
+
+  dateFor(i) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  }
+  weekday(i) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    return d.toLocaleDateString(undefined, { weekday: "short" });
+  }
+}
+</script>
+</body>
+</html>

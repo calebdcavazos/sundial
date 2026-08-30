@@ -1,0 +1,93 @@
+.app-shell {
+  width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 26px 10px;
+}
+
+.header-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wordmark-sm {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.today-label {
+  font-size: 13.5px;
+  color: var(--color-muted-3);
+  white-space: nowrap;
+}
+
+.avatar-btn {
+  border: none;
+  background: var(--color-sand-3);
+  color: var(--color-body-strong);
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-round);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.avatar-btn:hover {
+  background: var(--color-sand-4);
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  gap: 26px;
+  padding: 14px 26px 40px;
+  align-items: flex-start;
+}
+.app-main > section {
+  flex: 1;
+  width: 100%;
+}
+
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 8px;
+  padding: 10px 26px 22px;
+  background: linear-gradient(to top, rgba(242, 233, 218, 0.98) 40%, rgba(242, 233, 218, 0));
+}
+
+.nav-btn {
+  flex: 1;
+  border: 1px solid var(--color-border-1);
+  background: transparent;
+  color: var(--color-muted-2);
+  border-radius: var(--radius-13);
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 160ms ease;
+}
+.nav-btn.active {
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+  border-color: var(--color-ink);
+}

@@ -1,0 +1,144 @@
+.history-section {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 18px;
+}
+
+.history-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+}
+
+.history-tab {
+  flex: 0 0 auto;
+  border: 1px solid var(--color-border-1);
+  background: transparent;
+  color: var(--color-muted-2);
+  border-radius: var(--radius-13);
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 160ms ease;
+}
+.history-tab.active {
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+  border-color: var(--color-ink);
+}
+.history-tab.archived {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.history-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.history-summary {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--color-muted-1);
+}
+
+.chart-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 108px;
+  padding: 0 2px;
+}
+
+.chart-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 7px;
+  height: 100%;
+}
+
+.chart-bar {
+  width: 100%;
+  border-radius: 6px 6px 4px 4px;
+  min-height: 4px;
+  transition: height 400ms ease;
+}
+
+.chart-tick {
+  font-size: 10px;
+  color: var(--color-muted-4);
+  letter-spacing: 0.02em;
+}
+
+.day-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border-2);
+}
+
+.day-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 2px;
+  border-bottom: 1px solid var(--color-border-3);
+}
+
+.day-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.day-label {
+  font-size: 15.5px;
+  color: var(--color-ink);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.day-note {
+  font-size: 13px;
+  color: var(--color-muted-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.day-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.day-total {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 17px;
+  color: var(--color-body-strong-2);
+}
+
+.day-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
